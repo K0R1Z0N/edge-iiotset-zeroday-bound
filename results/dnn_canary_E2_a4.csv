@@ -1,0 +1,102 @@
+,single_feature_acc
+mqtt.topic__tok_0.0,1.0
+mqtt.conack.flags__tok_0.0,1.0
+mqtt.protoname__tok_0.0,1.0
+dns.qry.name.len__tok_0.0,0.9998977109328988
+dns.qry.name.len__tok_0,0.999168619696909
+mqtt.topic__tok_0,0.9625919418745755
+mqtt.protoname__tok_0,0.962583380234598
+mqtt.conack.flags__tok_0,0.9625734667567291
+tcp.flags,0.850761152324643
+http.request.version__tok_0.0,0.8434490611711152
+http.request.method__tok_0.0,0.8429020174378076
+http.request.version__tok_0,0.828990253699417
+http.request.method__tok_0,0.8284432099661094
+tcp.dstport__wellknown,0.8042223304693896
+tcp.len,0.7828673473020245
+http.referer__tok_0.0,0.7802713679382804
+http.referer__tok_0,0.7800145187389516
+tcp.flags.ack,0.7563154486682369
+http.file_data__len,0.7480349909719759
+http.file_data__nonalnum,0.7480340897467151
+http.content_length,0.7480079542141519
+http.file_data__entropy,0.7478957516691819
+http.response,0.7427204656090187
+http.request.full_uri__entropy,0.742453702931821
+http.request.full_uri__nonalnum,0.742453702931821
+http.request.full_uri__len,0.742453702931821
+http.request.method__tok_GET,0.7417611113188936
+http.request.version__tok_HTTP/1.1,0.7409536134852138
+http.request.uri.query__len,0.7343737678560888
+http.request.uri.query__entropy,0.734370613567676
+http.request.uri.query__nonalnum,0.7343512372245686
+http.file_data__pct,0.7321243096051236
+http.request.full_uri__pct,0.7305277890556106
+http.request.uri.query__pct,0.7303899015907076
+http.request.version__tok_HTTP/1.0,0.7295531139360517
+http.request.method__tok_POST,0.7285752845280802
+arp.opcode,0.7283972925390715
+http.request.method__tok_TRACE,0.7282035291079988
+http.referer__tok_127.0.0.1,0.7282017266574772
+udp.time_delta,0.72819361563013
+dns.qry.name.len__tok_1.0,0.7281314310871345
+dns.qry.qu,0.7281314310871345
+http.referer__tok_() { _; } >_[$($())] { echo 93e4r0-CVE-2014-6278: true; echo;echo; },0.7281125053566576
+http.request.method__tok_OPTIONS,0.7280318456958157
+http.request.method__tok_PROPFIND,0.7280309444705549
+http.request.version__tok_-a HTTP/1.1,0.7280309444705549
+"http.request.version__tok_Src=javascript:alert('Vulnerable')><Img Src=\"" HTTP/1.1",0.7280309444705549
+"http.request.version__tok_script>alert(1)/script><\"" HTTP/1.1",0.7280304938579245
+http.request.version__tok_-al&ABSOLUTE_PATH_STUDIP=http://cirt.net/rfiinc.txt?? HTTP/1.1,0.7280304938579245
+http.request.version__tok_-al&_PHPLIB[libdir]=http://cirt.net/rfiinc.txt?? HTTP/1.1,0.7280300432452942
+http.referer__tok_TESTING_PURPOSES_ONLY,0.7280300432452942
+http.request.method__tok_SEARCH,0.7280300432452942
+http.request.method__tok_PUT,0.7280300432452942
+http.request.version__tok_> HTTP/1.1,0.7280300432452942
+http.request.version__tok_name=a><input name=i value=XSS>&lt;script>alert('Vulnerable')</script> HTTP/1.1,0.7280300432452942
+http.request.version__tok_/etc/passwd|?data=Download HTTP/1.1,0.7280300432452942
+http.request.version__tok_By Dr HTTP/1.1,0.7280295926326638
+arp.hw.size,0.7280291420200333
+tcp.connection.syn,0.7280291420200333
+tcp.connection.rst,0.7280291420200333
+tcp.connection.fin,0.7280291420200333
+tcp.dstport__registered,0.7280291420200333
+tcp.dstport__dynamic,0.7280291420200333
+mqtt.conack.flags__tok_0x00000000,0.7280291420200333
+mqtt.protoname__tok_MQTT,0.7280291420200333
+mqtt.topic__tok_Temperature_and_Humidity,0.7280291420200333
+udp.port__wellknown,0.7280291420200333
+udp.port__registered,0.7280291420200333
+udp.port__dynamic,0.7280291420200333
+tcp.connection.synack,0.7280291420200333
+mqtt.conack.flags__tok_1461591,0.7280291420200333
+mqtt.conack.flags__tok_1461589,0.7280291420200333
+mqtt.conack.flags__tok_1461384,0.7280291420200333
+mqtt.conack.flags__tok_1471198,0.7280291420200333
+mqtt.conack.flags__tok_1461074,0.7280291420200333
+mqtt.conack.flags__tok_1461073,0.7280291420200333
+dns.qry.name.len__tok_raspberrypi.local,0.7280291420200333
+dns.qry.name.len__tok_null-null.local,0.7280291420200333
+dns.qry.name.len__tok__googlecast._tcp.local,0.7280291420200333
+dns.qry.name.len__tok_3.debian.pool.ntp.org,0.7280291420200333
+dns.qry.name.len__tok_2.debian.pool.ntp.org,0.7280291420200333
+mqtt.conack.flags__tok_1461383,0.7280291420200333
+dns.qry.name.len__tok_0.debian.pool.ntp.org,0.7280291420200333
+mbtcp.unit_id,0.7280291420200333
+mbtcp.trans_id,0.7280291420200333
+mbtcp.len,0.7280291420200333
+mqtt.ver,0.7280291420200333
+mqtt.topic_len,0.7280291420200333
+mqtt.proto_len,0.7280291420200333
+mqtt.msgtype,0.7280291420200333
+mqtt.len,0.7280291420200333
+mqtt.hdrflags,0.7280291420200333
+mqtt.conflags,0.7280291420200333
+mqtt.conflag.cleansess,0.7280291420200333
+dns.retransmit_request_in,0.7280291420200333
+dns.retransmit_request,0.7280291420200333
+dns.retransmission,0.7280291420200333
+dns.qry.name.len__tok_1.debian.pool.ntp.org,0.7280291420200333
+mqtt.conack.flags__tok_1471199,0.7280291420200333
+mqtt.conack.flags__tok_1574358,0.7280291420200333
+mqtt.conack.flags__tok_1574359,0.7280291420200333

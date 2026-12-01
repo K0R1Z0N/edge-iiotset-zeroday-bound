@@ -1,0 +1,28 @@
+# Dataset files are not redistributed (see README)
+data/
+
+# Manuscript under review: kept out of the public repository until publication
+# (a public copy of the text could be matched by the conference's similarity check)
+paper/
+scripts/build_docx.py
+*.docx
+/woc_2col.pdf
+
+# Internal working notes
+docs/related_work.md
+
+# Run diaries contain local machine paths; result CSVs carry the protocol/code/data hashes
+results/*log*.txt
+results/*console*.txt
+
+# Conference templates and local copies (not part of the study)
+templates/
+macro-latex-web-conf (1)/
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+
+# Smoke-test outputs
+results/quick_*

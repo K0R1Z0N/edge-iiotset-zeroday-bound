@@ -1,0 +1,10 @@
+# Versions used for the paper runs (Python 3.11.9).
+# torch: the runs used the CUDA 12.1 build (2.5.1+cu121); install it from https://pytorch.org for GPU use.
+numpy==2.4.6
+pandas==3.1.1
+scikit-learn==1.9.1
+scipy==1.17.1
+torch==2.5.1
+xgboost==3.2.0
+matplotlib==3.11.2
+tabulate==0.10.0
