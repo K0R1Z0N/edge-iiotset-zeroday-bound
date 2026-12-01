@@ -221,3 +221,20 @@ often each family's exact E1 vectors occur in benign traffic (`results/dnn_diagn
 of DDoS and 68 % of MITM rows (ML / DNN), and 0.29 % / 0.37 % of benign rows. On DNN the AE
 flags it in seeds 0–2 but not in seeds 3–4 (DDoS 0.957 vs 0.253; MITM 1.000 vs 0.324; the drops
 equal the empty-vector shares). Paper figures with both subsets: `scripts/figures_paper.py`.
+
+**A5 (2026-12-01, exploratory sensitivity analysis, written after all A4 results were seen and
+before the runs below).** While explaining the empty-vector finding, we found rows whose raw
+fields do not match the CSV header. Definition: a row is *malformed* when `frame.time` is not a
+timestamp (pattern `YYYY hh:mm:ss.fraction`). Counts on the raw files: every DDoS_UDP row is
+malformed (ML 14,498, DNN 121,568; the values are shifted against the header, e.g. the source
+address sits in `frame.time`), and every MITM row is malformed (1,214 in both subsets, the same
+rows: 480 are blank apart from the label, the rest are shifted). No other attack type and no
+benign row is malformed. After E1 cleaning, 97.5 % / 99.7 % of malformed rows map to the
+all-zero vector and make up 48 % / 49 % of it (ML / DNN); the rest of the all-zero vector is
+DDoS_ICMP (well-formed packets whose only fields are identifiers that E1 drops).
+Analysis: `run_lofo.py --drop-malformed --tag a5` reruns E1 and E2 on both subsets with the
+malformed rows removed. MITM has no row left, so LOFO runs over four families; nothing else
+changes (splits, seeds, caps, detectors, thresholds). Reported, as for A4: mean recall_unseen
+per model, seed spread, H5 (E2 − E1, Holm over 8), calibrated fusions vs best component (Holm
+over 4), AE vs XGB, and the randomised NP bound at 2 % recomputed on the filtered data.
+The primary (pre-specified) results are unchanged and remain the main results.

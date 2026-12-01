@@ -1,0 +1,46 @@
+{
+  "E1": {
+    "non_numeric_cells": {},
+    "dropped_constant": [
+      "http.referer__pct",
+      "http.request.version__pct",
+      "icmp.unused",
+      "http.tls_port",
+      "dns.qry.type",
+      "mqtt.msg_decoded_as"
+    ],
+    "n_features": 58
+  },
+  "n_rows": 2096419,
+  "n_distinct_rows": 15853,
+  "class_counts": {
+    "Normal": 1615643,
+    "DDoS_ICMP": 116436,
+    "SQL_injection": 51203,
+    "Password": 50153,
+    "Vulnerability_scanner": 50110,
+    "DDoS_TCP": 50062,
+    "DDoS_HTTP": 49911,
+    "Uploading": 37634,
+    "Backdoor": 24862,
+    "Port_Scanning": 22564,
+    "XSS": 15915,
+    "Ransomware": 10925,
+    "Fingerprinting": 1001
+  },
+  "distinct_per_class": {
+    "Backdoor": 140,
+    "DDoS_HTTP": 237,
+    "DDoS_ICMP": 3,
+    "DDoS_TCP": 5,
+    "Fingerprinting": 7,
+    "Normal": 2836,
+    "Password": 2324,
+    "Port_Scanning": 5,
+    "Ransomware": 32,
+    "SQL_injection": 3780,
+    "Uploading": 51,
+    "Vulnerability_scanner": 6373,
+    "XSS": 60
+  }
+}

@@ -37,6 +37,20 @@ TYPE_TO_FAMILY = {t: f for f, ts in FAMILIES.items() for t in ts}
 TYPE_TO_FAMILY["Normal"] = "Normal"
 
 
+TIMESTAMP = r"^\s*\d{4} \d{2}:\d{2}:\d{2}\.\d+\s*$"
+
+
+def well_formed(frame_time: pd.Series) -> np.ndarray:
+    """A5: a row is well formed when frame.time is a timestamp. Malformed rows (all DDoS_UDP and
+    MITM rows) have values shifted against the header or are blank."""
+    return frame_time.str.match(TIMESTAMP).values
+
+
+def drop_constant(X: pd.DataFrame) -> pd.DataFrame:
+    nun = X.nunique()
+    return X.drop(columns=nun[nun <= 1].index.tolist())
+
+
 def load_raw(path: str) -> pd.DataFrame:
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
     unknown = set(df["Attack_type"]) - set(TYPE_TO_FAMILY)

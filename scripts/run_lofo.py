@@ -140,6 +140,8 @@ def run_experiment(name, X, types, groups, vec_id, rep, seeds, quick, caps, hash
         for family in FAMILIES:
             known_types = [t for t in sp if t != "Normal" and F.TYPE_TO_FAMILY[t] != family]
             unseen = np.where((fam == family).values)[0]
+            if len(unseen) == 0:  # A5: MITM has no well-formed row
+                continue
             _, first = np.unique(groups[unseen], return_index=True)
             unseen_unique = unseen[first]
             known_tr = np.concatenate([cap(sp[t]["train"], caps["sup_type"], seed) for t in known_types])
@@ -195,6 +197,8 @@ def main():
     ap.add_argument("--data", choices=["ml", "dnn"], default="ml")
     ap.add_argument("--tag", default="")
     ap.add_argument("--experiments", nargs="*", default=["E1", "E2"])
+    ap.add_argument("--drop-malformed", action="store_true",
+                    help="A5: drop rows whose frame.time is not a timestamp (shifted or blank rows)")
     args = ap.parse_args()
     RESULTS.mkdir(exist_ok=True)
     prefix = ("quick_" if args.quick else "") + ("dnn_" if args.data == "dnn" else "")
@@ -213,12 +217,23 @@ def main():
     log(f"== start {time.strftime('%Y-%m-%d %H:%M:%S')} data={args.data} quick={args.quick} "
         f"{hashes} device={M.DEVICE}")
 
+    ok = None
     if args.data == "ml":
         raw = F.load_raw(str(path))
+        if args.drop_malformed:
+            ok = F.well_formed(raw["frame.time"])
+            raw = raw[ok].reset_index(drop=True)
         X1, rep1 = F.build_features(raw, recipe_artefact=False)
         types = raw["Attack_type"].reset_index(drop=True)
     else:
         X1, types, rep1 = F.build_features_chunked(str(path), recipe_artefact=False)
+        if args.drop_malformed:
+            ft = pd.read_csv(path, dtype=str, keep_default_na=False, usecols=["frame.time"])["frame.time"]
+            ok = F.well_formed(ft)
+            X1, types = F.drop_constant(X1[ok].reset_index(drop=True)), types[ok].reset_index(drop=True)
+            rep1["n_features"] = X1.shape[1]
+    if ok is not None:
+        log(f"A5: dropped {int((~ok).sum())} malformed rows; kept {int(ok.sum())}")
     key = X1.copy()
     key["__type"] = types.values
     groups = pd.util.hash_pandas_object(key, index=False).values
@@ -241,6 +256,9 @@ def main():
             X2, rep2 = F.build_features(raw, recipe_artefact=True)
         else:
             X2, _, rep2 = F.build_features_chunked(str(path), recipe_artefact=True)
+            if ok is not None:
+                X2 = F.drop_constant(X2[ok].reset_index(drop=True))
+                rep2["n_features"] = X2.shape[1]
         c2 = F.single_feature_canary(X2, is_attack)
         c2.rename("single_feature_acc").to_csv(RESULTS / f"{prefix}canary_E2{suffix}.csv")
         log(f"E2 features: {rep2['n_features']} | canary top-5: {c2.head(5).round(4).to_dict()}")
